@@ -681,7 +681,19 @@ static void show_diff(void) {
     music(0);
 }
 
+#define BOOT_LOG 1   // pon 0 para quitar los mensajes de arranque
+static void bootmsg(const char *m) {
+#if BOOT_LOG
+    iprintf("%s\n", m);
+    for (int i = 0; i < 45; i++) swiWaitForVBlank();
+#else
+    (void)m;
+#endif
+}
+
 int main(void) {
+    consoleDemoInit();
+    bootmsg("MomosDS 1/6: inicio");
     lcdMainOnTop();
     vramSetBankA(VRAM_A_MAIN_BG);
     vramSetBankB(VRAM_B_MAIN_SPRITE);
@@ -692,16 +704,22 @@ int main(void) {
     bgSub = bgInitSub(3, BgType_Bmp8, BgSize_B8_256x256, 1, 0);
     consoleInit(&conTop, 0, BgType_Text4bpp, BgSize_T_256x256, 7, 0, true, true);
     consoleInit(&conBot, 0, BgType_Text4bpp, BgSize_T_256x256, 7, 0, false, true);
+    bgHide(bgSub);
+    consoleSelect(&conBot);
+    bootmsg("MomosDS 2/6: video ok");
     oamInit(&oamMain, SpriteMapping_1D_32, false);
     gfxP[0] = oamAllocateGfx(&oamMain, SpriteSize_64x64, SpriteColorFormat_16Color);
     gfxP[1] = oamAllocateGfx(&oamMain, SpriteSize_64x64, SpriteColorFormat_16Color);
     gfxBall = oamAllocateGfx(&oamMain, SpriteSize_16x16, SpriteColorFormat_16Color);
     init_ball();
+    bootmsg("MomosDS 3/6: sprites ok");
     soundEnable();
     init_sfx();
+    bootmsg("MomosDS 4/6: sonido ok");
     memset(pl, 0, sizeof(pl));
     pl[0].ch = 0; pl[1].ch = 1;
     set_pals();
+    bootmsg("MomosDS 5/6: paletas ok");
     show_title();
 
     while (1) {
