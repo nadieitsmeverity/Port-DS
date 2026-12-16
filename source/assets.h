@@ -1,0 +1,94 @@
+#pragma once
+#include <nds.h>
+#include "bg_title_bin.h"
+#include "bg_title_pal_bin.h"
+#include "bg_select_bin.h"
+#include "bg_select_pal_bin.h"
+#include "bg_stagesel_bin.h"
+#include "bg_stagesel_pal_bin.h"
+#include "stage1_bin.h"
+#include "stage1_pal_bin.h"
+#include "stage2_bin.h"
+#include "stage2_pal_bin.h"
+#include "stage3_bin.h"
+#include "stage3_pal_bin.h"
+#include "char1_frames_bin.h"
+#include "char1_pal_bin.h"
+#include "char2_frames_bin.h"
+#include "char2_pal_bin.h"
+#include "char3_frames_bin.h"
+#include "char3_pal_bin.h"
+#include "char4_frames_bin.h"
+#include "char4_pal_bin.h"
+#include "char5_frames_bin.h"
+#include "char5_pal_bin.h"
+#include "mus_menu_bin.h"
+#include "mus_battle_bin.h"
+#include "sfx_c1_0_bin.h"
+#include "sfx_c1_1_bin.h"
+#include "sfx_c1_2_bin.h"
+#include "sfx_c1_3_bin.h"
+#include "sfx_c1_4_bin.h"
+#include "sfx_c1_5_bin.h"
+#include "sfx_c2_0_bin.h"
+#include "sfx_c2_1_bin.h"
+#include "sfx_c2_2_bin.h"
+#include "sfx_c2_3_bin.h"
+#include "sfx_c2_4_bin.h"
+#include "sfx_c2_5_bin.h"
+#include "sfx_c3_0_bin.h"
+#include "sfx_c3_1_bin.h"
+#include "sfx_c3_2_bin.h"
+#include "sfx_c3_3_bin.h"
+#include "sfx_c3_4_bin.h"
+#include "sfx_c3_5_bin.h"
+#include "sfx_c4_0_bin.h"
+#include "sfx_c4_1_bin.h"
+#include "sfx_c4_2_bin.h"
+#include "sfx_c4_3_bin.h"
+#include "sfx_c4_4_bin.h"
+#include "sfx_c4_5_bin.h"
+#include "sfx_c5_0_bin.h"
+#include "sfx_c5_1_bin.h"
+#include "sfx_c5_2_bin.h"
+#include "sfx_c5_3_bin.h"
+#include "sfx_c5_4_bin.h"
+#include "sfx_c5_5_bin.h"
+typedef struct {const u8* d; u32 n;} Snd;
+static const u8* const CHAR_FRAMES[5]={char1_frames_bin,char2_frames_bin,char3_frames_bin,char4_frames_bin,char5_frames_bin};
+static const u8* const CHAR_PAL[5]={char1_pal_bin,char2_pal_bin,char3_pal_bin,char4_pal_bin,char5_pal_bin};
+static const u8* const STAGE_GFX[3]={stage1_bin,stage2_bin,stage3_bin};
+static const u8* const STAGE_PAL[3]={stage1_pal_bin,stage2_pal_bin,stage3_pal_bin};
+static Snd SFX[5][6];
+static void init_sfx(void){
+    SFX[0][0].d=sfx_c1_0_bin; SFX[0][0].n=sfx_c1_0_bin_size;
+    SFX[0][1].d=sfx_c1_1_bin; SFX[0][1].n=sfx_c1_1_bin_size;
+    SFX[0][2].d=sfx_c1_2_bin; SFX[0][2].n=sfx_c1_2_bin_size;
+    SFX[0][3].d=sfx_c1_3_bin; SFX[0][3].n=sfx_c1_3_bin_size;
+    SFX[0][4].d=sfx_c1_4_bin; SFX[0][4].n=sfx_c1_4_bin_size;
+    SFX[0][5].d=sfx_c1_5_bin; SFX[0][5].n=sfx_c1_5_bin_size;
+    SFX[1][0].d=sfx_c2_0_bin; SFX[1][0].n=sfx_c2_0_bin_size;
+    SFX[1][1].d=sfx_c2_1_bin; SFX[1][1].n=sfx_c2_1_bin_size;
+    SFX[1][2].d=sfx_c2_2_bin; SFX[1][2].n=sfx_c2_2_bin_size;
+    SFX[1][3].d=sfx_c2_3_bin; SFX[1][3].n=sfx_c2_3_bin_size;
+    SFX[1][4].d=sfx_c2_4_bin; SFX[1][4].n=sfx_c2_4_bin_size;
+    SFX[1][5].d=sfx_c2_5_bin; SFX[1][5].n=sfx_c2_5_bin_size;
+    SFX[2][0].d=sfx_c3_0_bin; SFX[2][0].n=sfx_c3_0_bin_size;
+    SFX[2][1].d=sfx_c3_1_bin; SFX[2][1].n=sfx_c3_1_bin_size;
+    SFX[2][2].d=sfx_c3_2_bin; SFX[2][2].n=sfx_c3_2_bin_size;
+    SFX[2][3].d=sfx_c3_3_bin; SFX[2][3].n=sfx_c3_3_bin_size;
+    SFX[2][4].d=sfx_c3_4_bin; SFX[2][4].n=sfx_c3_4_bin_size;
+    SFX[2][5].d=sfx_c3_5_bin; SFX[2][5].n=sfx_c3_5_bin_size;
+    SFX[3][0].d=sfx_c4_0_bin; SFX[3][0].n=sfx_c4_0_bin_size;
+    SFX[3][1].d=sfx_c4_1_bin; SFX[3][1].n=sfx_c4_1_bin_size;
+    SFX[3][2].d=sfx_c4_2_bin; SFX[3][2].n=sfx_c4_2_bin_size;
+    SFX[3][3].d=sfx_c4_3_bin; SFX[3][3].n=sfx_c4_3_bin_size;
+    SFX[3][4].d=sfx_c4_4_bin; SFX[3][4].n=sfx_c4_4_bin_size;
+    SFX[3][5].d=sfx_c4_5_bin; SFX[3][5].n=sfx_c4_5_bin_size;
+    SFX[4][0].d=sfx_c5_0_bin; SFX[4][0].n=sfx_c5_0_bin_size;
+    SFX[4][1].d=sfx_c5_1_bin; SFX[4][1].n=sfx_c5_1_bin_size;
+    SFX[4][2].d=sfx_c5_2_bin; SFX[4][2].n=sfx_c5_2_bin_size;
+    SFX[4][3].d=sfx_c5_3_bin; SFX[4][3].n=sfx_c5_3_bin_size;
+    SFX[4][4].d=sfx_c5_4_bin; SFX[4][4].n=sfx_c5_4_bin_size;
+    SFX[4][5].d=sfx_c5_5_bin; SFX[4][5].n=sfx_c5_5_bin_size;
+}
