@@ -1,1 +1,15 @@
-
+name: Compilar NDS
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar con devkitARM + libnds
+        run: docker run --rm -v "$PWD":/project -w /project devkitpro/devkitarm:latest bash /project/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MomosDS-nds
+          path: out/*.nds
