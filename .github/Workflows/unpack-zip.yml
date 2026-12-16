@@ -1,1 +1,49 @@
+name: Unpack the zip
 
+# Ayuda para trabajar desde el móvil: GitHub no abre archivos .zip por sí solo.
+# 1) Sube el .zip a la carpeta principal del repositorio (junto a mod.json o donde vaya a quedar).
+# 2) Ve a Actions > "Unpack the zip" > Run workflow.
+# Copia todo lo del zip al repositorio (respetando carpetas), borra el zip y hace el commit.
+# La carpeta .github NO se toca (GitHub no lo permite con el token normal).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack the zip
+        run: |
+          zip=$(ls *.zip 2>/dev/null | sort -V | tail -1)
+          if [ -z "$zip" ]; then
+            echo "!!! No hay ningún .zip en la carpeta principal. Súbelo primero."
+            exit 1
+          fi
+          echo "Extrayendo $zip"
+          rm -rf /tmp/unz && mkdir /tmp/unz
+          unzip -q "$zip" -d /tmp/unz
+
+          # El zip puede traer una carpeta única (como CustomKeybinds-main) o los archivos sueltos
+          if [ -f /tmp/unz/mod.json ]; then
+            src=/tmp/unz
+          else
+            src=$(find /tmp/unz -maxdepth 1 -mindepth 1 -type d | head -1)
+          fi
+          if [ -z "$src" ] || [ ! -f "$src/mod.json" ]; then
+            echo "!!! El zip no parece un mod de Geode (no hay mod.json dentro)."
+            exit 1
+          fi
+
+          rsync -a --exclude '.github' "$src"/ ./
+          rm -f "$zip"
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Unpack $zip" || echo "No cambió nada."
+          git push
+          echo "Listo. Ahora ejecuta a mano el workflow de compilar (Build Geode Mod)."
